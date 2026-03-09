@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Osztályfőnöki Jellemzés Készítő</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Pedagógiai adminisztráció</p>
+          <h1>Osztályfőnöki jellemzés készítő</h1>
+          <p class="lead">
+            Töltsd ki a kérdésblokkokat, az oldal ezek alapján elkészíti a
+            hivatalos hangvételű jellemzést, majd Word-kompatibilis formában le
+            is töltheted.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-card-label">Munkamenet</p>
+          <ol>
+            <li>Válaszold meg a kérdéseket.</li>
+            <li>Ellenőrizd az élő előnézetet.</li>
+            <li>Töltsd le `.doc` fájlként.</li>
+          </ol>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Kérdőív</p>
+              <h2>Adatok és megfigyelések</h2>
+            </div>
+            <button type="button" class="secondary-button" id="resetButton">
+              Űrlap törlése
+            </button>
+          </div>
+
+          <form id="characterizationForm" class="form-grid">
+            <section class="form-section">
+              <h3>1. Dokumentum és intézmény</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Dokumentum típusa</span>
+                  <select name="documentType">
+                    <option value="Osztályfőnöki jellemzés">
+                      Osztályfőnöki jellemzés
+                    </option>
+                    <option value="Jelzés">Jelzés</option>
+                    <option value="Átadás">Átadás</option>
+                    <option value="Kiegészítő információ">
+                      Kiegészítő információ
+                    </option>
+                  </select>
+                </label>
+                <label class="field field-span-2">
+                  <span>A dokumentum célja</span>
+                  <textarea
+                    name="documentGoal"
+                    rows="3"
+                    placeholder="Pl. veszélyeztetettség feltárása, szakszolgálati vizsgálat előkészítése, családsegítő bevonása."
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Intézmény neve</span>
+                  <input
+                    type="text"
+                    name="institutionName"
+                    placeholder="Intézmény neve"
+                  />
+                </label>
+                <label class="field">
+                  <span>OM azonosító</span>
+                  <input type="text" name="institutionOm" placeholder="OM..." />
+                </label>
+                <label class="field field-span-2">
+                  <span>Intézmény címe és elérhetősége</span>
+                  <textarea
+                    name="institutionContact"
+                    rows="2"
+                    placeholder="Cím, telefon, e-mail"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Címzett szerv</span>
+                  <input
+                    type="text"
+                    name="recipient"
+                    placeholder="Nevelési tanácsadó / családsegítő / gyermekjóléti szolgálat"
+                  />
+                </label>
+                <label class="field">
+                  <span>Iktatószám / ügyiratszám</span>
+                  <input type="text" name="caseNumber" placeholder="Ha van" />
+                </label>
+                <label class="field">
+                  <span>Dátum</span>
+                  <input type="date" name="documentDate" />
+                </label>
+                <label class="field">
+                  <span>Jogalap röviden</span>
+                  <input
+                    type="text"
+                    name="legalBasis"
+                    placeholder="Pl. veszélyeztetettség feltárása, szülői hozzájárulás"
+                  />
+                </label>
+                <label class="field field-span-2">
+                  <span>Mellékletek</span>
+                  <textarea
+                    name="attachments"
+                    rows="2"
+                    placeholder="Pl. hiányzási kimutatás, pedagógiai vélemény, korábbi szakértői javaslat"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>2. Tanuló alapadatai</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Tanuló neve</span>
+                  <input type="text" name="studentName" placeholder="Teljes név" />
+                </label>
+                <label class="field">
+                  <span>Születési hely, idő</span>
+                  <input
+                    type="text"
+                    name="birthData"
+                    placeholder="Város, év-hó-nap"
+                  />
+                </label>
+                <label class="field">
+                  <span>Oktatási azonosító</span>
+                  <input
+                    type="text"
+                    name="educationId"
+                    placeholder="11 jegyű azonosító"
+                  />
+                </label>
+                <label class="field">
+                  <span>Osztály / évfolyam</span>
+                  <input type="text" name="classGroup" placeholder="Pl. 7.b" />
+                </label>
+                <label class="field field-span-2">
+                  <span>Lakóhely / tartózkodási hely</span>
+                  <textarea
+                    name="studentAddress"
+                    rows="2"
+                    placeholder="Cím, tartózkodási hely, ha releváns"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Gondviselők adatai és elérhetőségei</span>
+                  <textarea
+                    name="guardians"
+                    rows="3"
+                    placeholder="Név, telefon, e-mail, kapcsolat típusa"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Kapcsolattartási sajátosságok</span>
+                  <textarea
+                    name="contactNotes"
+                    rows="2"
+                    placeholder="Pl. különélés, váltott gondoskodás, az iskola felé melyik szülő tart kapcsolatot"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>3. Jelzés oka és iskolai tények</h3>
+              <div class="field-grid">
+                <label class="field field-span-2">
+                  <span>Miért készül a jellemzés / jelzés?</span>
+                  <textarea
+                    name="reason"
+                    rows="4"
+                    placeholder="Fogalmazd meg röviden a fő problémát vagy a támogatási célt."
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>A probléma oka / feltételezett oka</span>
+                  <textarea
+                    name="problemCause"
+                    rows="3"
+                    placeholder="Mi állhat a probléma hátterében?"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>A probléma megnyilvánulása</span>
+                  <textarea
+                    name="problemManifestation"
+                    rows="3"
+                    placeholder="Miben, milyen helyzetekben jelenik meg konkrétan?"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Tények időrendben</span>
+                  <textarea
+                    name="timeline"
+                    rows="5"
+                    placeholder="Dátum - esemény - forrás. Minden sort új sorban adj meg."
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Hiányzások, késések</span>
+                  <textarea
+                    name="absences"
+                    rows="3"
+                    placeholder="Igazolt/igazolatlan hiányzások, trend, késések"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Hiányzások lehetséges okai</span>
+                  <textarea
+                    name="absenceReasons"
+                    rows="3"
+                    placeholder="Családi ok, betegség, motivációs probléma, bizonytalan igazolások stb."
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>4. Tanulmányi teljesítmény és tanulási működés</h3>
+              <div class="field-grid">
+                <label class="field field-span-2">
+                  <span>Aktuális tanulmányi kép</span>
+                  <textarea
+                    name="academicOverview"
+                    rows="4"
+                    placeholder="Érdemjegyek, erős és gyenge területek, romlás vagy javulás"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Feladattudat</span>
+                  <textarea
+                    name="taskAwareness"
+                    rows="3"
+                    placeholder="Feladatkezdés, feladatbefejezés, felelősségvállalás, önállóság"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Tanulási készségek</span>
+                  <textarea
+                    name="learningSkills"
+                    rows="3"
+                    placeholder="Olvasás, írás, számolás, szövegértés, feladattartás"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Figyelem és végrehajtó funkciók</span>
+                  <textarea
+                    name="attention"
+                    rows="3"
+                    placeholder="Koncentráció, kitartás, memória, feladatváltás"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Motiváció, megerősíthetőség</span>
+                  <textarea
+                    name="motivation"
+                    rows="3"
+                    placeholder="Mi segíti, mi nehezíti a tanulót"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Eddigi pedagógiai támogatás</span>
+                  <textarea
+                    name="pedagogicalSupport"
+                    rows="3"
+                    placeholder="Differenciálás, korrepetálás, egyéni bánásmód, eredmények"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>5. Magatartás és kapcsolatok</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Magatartás órán</span>
+                  <textarea
+                    name="behaviorInClass"
+                    rows="3"
+                    placeholder="Órai viselkedés, szabálykövetés, együttműködés, konfliktusok"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Magatartás szünetekben</span>
+                  <textarea
+                    name="behaviorInBreaks"
+                    rows="3"
+                    placeholder="Szüneti viselkedés, társas helyzetek, konfliktuskezelés"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Szorgalom</span>
+                  <textarea
+                    name="diligence"
+                    rows="3"
+                    placeholder="Munkatempó, kitartás, rendszeresség, felkészültség"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Általános magatartási összkép</span>
+                  <textarea
+                    name="behavior"
+                    rows="4"
+                    placeholder="Összegző jellemzés az iskolai működésről"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Kortárskapcsolatok</span>
+                  <textarea
+                    name="peerRelations"
+                    rows="3"
+                    placeholder="Baráti kapcsolatok, izoláció, kirekesztés, bántalmazás"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Felnőtt kapcsolatok az iskolában</span>
+                  <textarea
+                    name="adultRelations"
+                    rows="3"
+                    placeholder="Kihez fordul segítségért, van-e bizalmi személy"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Erősségek és védőfaktorok</span>
+                  <textarea
+                    name="strengths"
+                    rows="3"
+                    placeholder="Közösségi aktivitás, sport, sikerélmény, támogató személyek"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>6. Családi háttér és szociális környezet</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Háztartás összetétele</span>
+                  <textarea
+                    name="household"
+                    rows="3"
+                    placeholder="Kivel él a tanuló, testvérek, gondozók, változások"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Kapcsolattartás a szülőkkel</span>
+                  <textarea
+                    name="parentContact"
+                    rows="3"
+                    placeholder="Elérhetőség, együttműködés, megbeszéléseken való részvétel, kommunikáció minősége"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>A család együttműködése az iskolával</span>
+                  <textarea
+                    name="familyCooperation"
+                    rows="3"
+                    placeholder="Következetesség, visszajelzés, megállapodások betartása"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Krízishelyzetre vagy terhelésre utaló információk</span>
+                  <textarea
+                    name="crisis"
+                    rows="4"
+                    placeholder="Lakhatási bizonytalanság, gyász, munkanélküliség, konfliktus, gyakori költözés stb."
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Családi erőforrások</span>
+                  <textarea
+                    name="familyStrengths"
+                    rows="3"
+                    placeholder="Támogató rokonok, stabil családtag, együttműködési készség"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>7. Egészségügyi és pszichés tényezők</h3>
+              <p class="section-note">
+                Csak az iskolai működés szempontjából releváns, szükséges
+                információkat add meg.
+              </p>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Egészségügyi tényezők</span>
+                  <textarea
+                    name="health"
+                    rows="3"
+                    placeholder="Csak funkcionális hatás: mit befolyásol, milyen támogatás kell"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Pszichés terheltség jelei</span>
+                  <textarea
+                    name="mentalState"
+                    rows="3"
+                    placeholder="Szorongás, hangulati labilitás, koncentrációs nehézség, krízisreakciók"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Korábbi ellátások, fejlesztések</span>
+                  <textarea
+                    name="previousCare"
+                    rows="3"
+                    placeholder="Pszichológus, fejlesztő foglalkozás, szakszolgálat, terápia"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>8. Korábbi intézkedések és kért segítség</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Az osztályfőnök megtett lépései</span>
+                  <textarea
+                    name="teacherSteps"
+                    rows="4"
+                    placeholder="Beszélgetések, figyelmeztetések, egyeztetések, támogatási próbálkozások"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>A szülő által megtett lépések</span>
+                  <textarea
+                    name="parentSteps"
+                    rows="4"
+                    placeholder="Otthoni szabályozás, szakember felkeresése, egyeztetés, támogatás"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Eddigi iskolai intézkedések</span>
+                  <textarea
+                    name="interventions"
+                    rows="4"
+                    placeholder="Beszélgetések, jelzések, mentorálás, fejlesztés, eredmények"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Korábbi szakmai kapcsolatok</span>
+                  <textarea
+                    name="professionalContacts"
+                    rows="3"
+                    placeholder="Iskolapszichológus, szociális segítő, családsegítő, esetkonferencia"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Kért segítség</span>
+                  <textarea
+                    name="requestedHelp"
+                    rows="3"
+                    placeholder="Kapcsolatfelvétel, vizsgálat, családlátogatás, esetmenedzselés"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Javasolt rövid távú célok</span>
+                  <textarea
+                    name="shortTermGoals"
+                    rows="3"
+                    placeholder="2-4 hét"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Javasolt középtávú célok</span>
+                  <textarea
+                    name="midTermGoals"
+                    rows="3"
+                    placeholder="2-3 hónap"
+                  ></textarea>
+                </label>
+                <label class="field field-span-2">
+                  <span>Felelősök és követés</span>
+                  <textarea
+                    name="responsibles"
+                    rows="3"
+                    placeholder="Iskolai felelősök, címzett kapcsolattartó, visszajelzés módja, határidők"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>9. Veszélyeztetettség és adminisztratív lezárás</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Veszélyeztetettség megítélése</span>
+                  <select name="riskLevel">
+                    <option value="">Válassz</option>
+                    <option value="nem állapítható meg">
+                      Nem állapítható meg
+                    </option>
+                    <option value="fennállhat">Fennállhat</option>
+                    <option value="egyértelműen fennáll">
+                      Egyértelműen fennáll
+                    </option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Sürgősségi szint</span>
+                  <select name="urgency">
+                    <option value="">Válassz</option>
+                    <option value="normál követés">Normál követés</option>
+                    <option value="gyors, 72 órán belüli jelzés">
+                      Gyors, 72 órán belüli jelzés
+                    </option>
+                    <option value="azonnali intézkedést igényel">
+                      Azonnali intézkedést igényel
+                    </option>
+                  </select>
+                </label>
+                <label class="field field-span-2">
+                  <span>Kockázati tényezők és indoklás</span>
+                  <textarea
+                    name="riskNotes"
+                    rows="4"
+                    placeholder="Bántalmazás gyanúja, elhanyagolás, pszichés krízis, lakhatási probléma stb."
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Szülő tájékoztatása</span>
+                  <textarea
+                    name="parentNotification"
+                    rows="3"
+                    placeholder="Mikor és hogyan történt, vagy miért nem történt"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Azonnali értesítés / hatósági lépés</span>
+                  <textarea
+                    name="urgentActions"
+                    rows="3"
+                    placeholder="Gyermekjóléti értesítés, hatósági eljárás, dátum és mód"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Készítette</span>
+                  <input
+                    type="text"
+                    name="preparedBy"
+                    placeholder="Név, beosztás"
+                  />
+                </label>
+                <label class="field">
+                  <span>Jóváhagyta / kiadmányozta</span>
+                  <input
+                    type="text"
+                    name="approvedBy"
+                    placeholder="Intézményvezető vagy meghatalmazott"
+                  />
+                </label>
+              </div>
+            </section>
+          </form>
+        </section>
+
+        <aside class="panel preview-panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Előnézet</p>
+                <h2>Generált jellemzés</h2>
+              </div>
+              <div class="preview-actions">
+                <button type="button" class="primary-button" id="generateButton">
+                  GPT-vel generálás
+                </button>
+                <button type="button" class="secondary-button" id="copyButton">
+                  Másolás
+                </button>
+                <button type="button" class="secondary-button" id="downloadButton">
+                  Letöltés Wordbe
+                </button>
+              </div>
+            </div>
+
+          <div class="status-bar" id="statusBar">
+            A jellemzés automatikusan frissül a kitöltés során.
+          </div>
+
+          <article class="document-preview" id="previewContent"></article>
+        </aside>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <section class="empty-state">
+        <h3>Még nincs elegendő adat</h3>
+        <p>
+          Kezdd el kitölteni a kérdőívet. A jobb oldalon folyamatosan megjelenik
+          a készülő osztályfőnöki jellemzés.
+        </p>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
